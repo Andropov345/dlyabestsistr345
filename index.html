@@ -78,7 +78,8 @@ const run=e=>{
 $('no').onpointerenter=$('no').onpointerdown=$('no').onclick=run;
 $('btns').onclick=e=>{if(e.target.dataset.a)$('r').textContent=e.target.dataset.a};
 for(let k=0;k<60;k++){const f=document.createElement('i'),z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*28}s`;document.body.append(f)}
-</script></body>button {
+</script></body><style>
+    button {
     transition: all 0.25s ease;
     cursor: pointer;
 }
