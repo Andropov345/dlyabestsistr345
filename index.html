@@ -78,26 +78,45 @@ const run=e=>{
 $('no').onpointerenter=$('no').onpointerdown=$('no').onclick=run;
 $('btns').onclick=e=>{if(e.target.dataset.a)$('r').textContent=e.target.dataset.a};
 for(let k=0;k<60;k++){const f=document.createElement('i'),z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*28}s`;document.body.append(f)}
-</script></body><style>
-#noButton {
-    transition: left 0.08s ease, top 0.08s ease;
-    touch-action: manipulation;
+</script></body>button {
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+button.selected {
+    background: #2196ff !important;
+    color: white !important;
+    border: 2px solid #65baff !important;
+    box-shadow: 0 0 15px rgba(33, 150, 255, 0.6);
+    transform: scale(1.05);
 }
 </style>
 
 <script>
-const noButton = document.querySelector('#noButton');
+document.addEventListener('DOMContentLoaded', () => {
 
-if (noButton) {
-    noButton.addEventListener('touchstart', (e) => {
-        e.preventDefault();
+    const buttons = document.querySelectorAll('button');
 
-        const maxX = window.innerWidth - noButton.offsetWidth;
-        const maxY = window.innerHeight - noButton.offsetHeight;
+    buttons.forEach(button => {
 
-        noButton.style.position = 'fixed';
-        noButton.style.left = Math.random() * maxX + 'px';
-        noButton.style.top = Math.random() * maxY + 'px';
-    }, { passive: false });
-}
-</script></html>
+        button.addEventListener('click', function() {
+
+            // Кнопка "Нет" не выбирается
+            if (this.textContent.trim().toLowerCase() === 'нет') {
+                return;
+            }
+
+            // Убираем подсветку со всех остальных
+            buttons.forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Подсвечиваем выбранную кнопку
+            this.classList.add('selected');
+
+        });
+
+    });
+
+});
+</script></html><style>
