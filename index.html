@@ -65,8 +65,39 @@ b.onpointerdown=e=>{y=e.clientY;base=p;b.setPointerCapture(e.pointerId)};
 b.onpointermove=e=>{if(y!==null)set(base+(e.clientY-y)/220)};
 b.onpointerup=b.onpointercancel=()=>y=null;
 b.onkeydown=e=>{if(['Enter',' ','ArrowDown'].includes(e.key)){e.preventDefault();set(p+.2)}};
-const run=e=>{e.preventDefault();const n=$('no');n.style.position='fixed';n.style.margin=0;n.style.left=Math.random()*(innerWidth-n.offsetWidth)+'px';n.style.top=innerHeight*(.08+Math.random()*.4)+'px'};
+const run=e=>{
+    e.preventDefault();
+    const n=$('no');
+    n.style.position='fixed';
+    n.style.margin=0;
+    n.style.transition='left 0.03s, top 0.03s';
+    n.style.left=Math.random()*(innerWidth-n.offsetWidth)+'px';
+    n.style.top=innerHeight*(.08+Math.random()*.4)+'px';
+};
+
 $('no').onpointerenter=$('no').onpointerdown=$('no').onclick=run;
 $('btns').onclick=e=>{if(e.target.dataset.a)$('r').textContent=e.target.dataset.a};
 for(let k=0;k<60;k++){const f=document.createElement('i'),z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*28}s`;document.body.append(f)}
-</script></body></html>
+</script></body><style>
+#noButton {
+    transition: left 0.08s ease, top 0.08s ease;
+    touch-action: manipulation;
+}
+</style>
+
+<script>
+const noButton = document.querySelector('#noButton');
+
+if (noButton) {
+    noButton.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+
+        const maxX = window.innerWidth - noButton.offsetWidth;
+        const maxY = window.innerHeight - noButton.offsetHeight;
+
+        noButton.style.position = 'fixed';
+        noButton.style.left = Math.random() * maxX + 'px';
+        noButton.style.top = Math.random() * maxY + 'px';
+    }, { passive: false });
+}
+</script></html>
